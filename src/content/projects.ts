@@ -191,6 +191,52 @@ export const projects: readonly Project[] = [
     ],
   },
   {
+    slug: "homies-coffee",
+    name: "Homies",
+    category: "websites",
+    kind: "Concept site",
+    plain:
+      "A concept pitched to a Charlotte coffee and matcha cart: the menu, hours and address on one page built for a phone. Not their official site; shown with their permission.",
+    image: {
+      src: "/projects/homies-coffee.jpg",
+      alt: "Homies concept site: their three-bear logo above a card with the hours and address, beside a menu of specialty drinks with small photos and prices",
+    },
+    description:
+      "One-page static menu site for a coffee and matcha cart, built phone-first to WCAG 2.2 AA.",
+    tags: ["Next.js", "Tailwind", "WCAG 2.2", "axe-core"],
+    stack: [
+      "Next.js 16",
+      "React 19",
+      "TypeScript (strict)",
+      "Tailwind CSS v4",
+      "Zod",
+      "Vitest + Testing Library",
+      "axe-core",
+      "Vercel",
+    ],
+    status: "live",
+    year: "2026",
+    links: {
+      live: "https://homies-coffee-tan.vercel.app",
+      repo: "https://github.com/velas017/homies-coffee",
+    },
+    summary:
+      "A concept I designed and built as a pitch to Homies, a coffee and matcha cart in Charlotte, NC. One static page answers what a visitor wants to know: what is on the menu, where the cart is, and when it is open. It was designed for the owners to run themselves: change the menu and its photos, mark a drink sold out, and update the address and hours from a phone at the cart. The demo is shown with their permission, is hidden from search engines, and says on every page that it is not their official site.",
+    problem:
+      "Most of the cart's visitors would arrive on a phone from Instagram, wanting the menu, the address and the hours without hunting for them. The menu changes often and the cart may move, so the owners need to change both themselves, without a developer. The business also has a look worth keeping: white pages, bears drawn in navy outline, and yellow lettering that is too pale to read as text on white.",
+    solution:
+      "Next.js App Router with one prerendered page and no client components. The design was agreed before any code through an interactive plan with live mockups and fourteen numbered decisions. The name, address and hours come from one typed config, and the menu is typed data validated with Zod, so components hold no business details. Colors were measured from the business's own images and stored as tokens.",
+    highlights: [
+      "Made for the owners to keep current. The approved plan included a working prototype of a private editor for their phone: mark a drink sold out, change a price, add a drink, post a notice for a day off, and change the address and hours, with the public page updating as they do. The page was built ready for it: it takes the menu as data, already shows “Sold out today”, and reads the address and hours from one config. The editor was the next phase and was not built.",
+      "Approval before code: a published plan with clickable mockups and fourteen decisions. The answers became the build scope, and the options that were declined are recorded so they are not proposed again.",
+      "Contrast measured in a unit test from the real color tokens. The brand yellow is 1.3 to 1 on white, so it only appears as a highlight behind navy words, where the pair is 7.6 to 1.",
+      "A browser check with no extra dependency: a script drives Chrome over its debugging port at seven widths from 320 to 1440 px, compares every element's edges with the viewport, measures every link and button against a 44 px minimum, and runs axe with contrast on.",
+      "Prices are shown short and spoken in full: the page shows “$6.50 / $7.50” and a screen reader hears “12 oz $6.50, 16 oz $7.50”.",
+      "63 tests, including an axe test for every section and for the whole page, plus strict jsx-a11y linting.",
+      "Nothing invented: every fact on the page comes from the business's Instagram bio or its printed menu, and a missing fact is left out.",
+    ],
+  },
+  {
     slug: "special-delivery-presents",
     name: "Special Delivery Presents",
     category: "experiments",
